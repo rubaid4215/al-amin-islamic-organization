@@ -2,65 +2,187 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#faf8f0;color:#18352c;line-height:1.7}
-header{background:#064e3b;color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:25px}
-nav{background:#083c30;text-align:center;padding:12px}
-nav a{color:white;text-decoration:none;margin:8px;display:inline-block}
-.hero{background:linear-gradient(135deg,#064e3b,#176b50);color:white;text-align:center;padding:65px 15px}
-.hero h2{font-size:29px}
-.btn{display:inline-block;background:#d7b45a;color:#173b2d;padding:11px 20px;border-radius:7px;text-decoration:none;margin:7px;font-weight:bold}
-section{max-width:950px;margin:auto;padding:35px 18px}
-h2{color:#086044}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:white;padding:20px;border-radius:12px;border:1px solid #e8dfc9}
-footer{background:#064e3b;color:white;text-align:center;padding:22px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c2d">
+  <title>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background: #f8f6ef;
+      color: #24352d;
+      line-height: 1.7;
+    }
+    header {
+      background: #123c2d;
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 18px; font-weight: bold; }
+    nav { display: flex; gap: 15px; flex-wrap: wrap; }
+    nav a { color: white; text-decoration: none; font-size: 14px; }
+    button {
+      border: 1px solid #d9b65d;
+      background: #d9b65d;
+      color: #123c2d;
+      padding: 9px 15px;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background: linear-gradient(135deg, #123c2d, #205c43);
+      color: white;
+    }
+    .hero h1 { font-size: 30px; margin-bottom: 15px; }
+    .hero p { max-width: 650px; margin: auto auto 22px; }
+    .section { padding: 48px 6%; text-align: center; }
+    .section h2 { color: #174b36; margin-bottom: 18px; }
+    .section p { max-width: 750px; margin: auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 25px;
+    }
+    .card {
+      background: white;
+      border: 1px solid #e9e3d3;
+      border-radius: 12px;
+      padding: 25px 18px;
+      box-shadow: 0 3px 12px #0000000a;
+    }
+    .card h3 { color: #174b36; margin-bottom: 8px; }
+    .contact { background: #eeeadd; }
+    footer {
+      background: #123c2d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+    }
+    a:focus, button:focus { outline: 3px solid #d9b65d; outline-offset: 3px; }
+    @media (max-width: 600px) {
+      header { justify-content: center; text-align: center; }
+      nav { justify-content: center; }
+      .hero h1 { font-size: 24px; }
+      .section { padding: 38px 5%; }
+    }
+  </style>
 </head>
 <body>
+
 <header>
-<h1>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</h1>
-<p>Al Amin Islamic Social Welfare Organization</p>
+  <div class="brand" data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা"
+       data-en="Al Amin Islamic Social Welfare Organization">
+    আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা
+  </div>
+  <nav>
+    <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
+    <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a>
+    <a href="#activities" data-bn="কার্যক্রম" data-en="Activities">কার্যক্রম</a>
+    <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
+  </nav>
+  <button id="languageButton" type="button" onclick="toggleLanguage()">English</button>
 </header>
-<nav>
-<a href="#home">হোম</a>
-<a href="#about">আমাদের সম্পর্কে</a>
-<a href="#activities">কার্যক্রম</a>
-<a href="#contact">যোগাযোগ</a>
-</nav>
+
 <main>
-<div class="hero" id="home">
-<h2>আমাদের সংস্থায় স্বাগতম</h2>
-<p>মানবতার কল্যাণে একসাথে কাজ করার প্রত্যয়।</p>
-<a class="btn" href="#about">আমাদের সম্পর্কে জানুন</a>
-<a class="btn" href="#contact">যোগাযোগ করুন</a>
-</div>
-<section id="about">
-<h2>আমাদের সম্পর্কে</h2>
-<p>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সমাজকল্যাণমূলক উদ্যোগ। মানবিক সহায়তা, শিক্ষা, স্বাস্থ্য সচেতনতা ও সামাজিক উন্নয়নে সম্মিলিতভাবে কাজ করাই আমাদের লক্ষ্য।</p>
-</section>
-<section id="activities">
-<h2>আমাদের কার্যক্রম</h2>
-<div class="cards">
-<div class="card"><h3>মানবিক সহায়তা</h3><p>অসহায় ও প্রয়োজনগ্রস্ত মানুষের পাশে থাকা।</p></div>
-<div class="card"><h3>শিক্ষা সহায়তা</h3><p>শিক্ষা ও শিক্ষার্থীদের উন্নয়নে সহায়তা।</p></div>
-<div class="card"><h3>স্বাস্থ্য সচেতনতা</h3><p>স্বাস্থ্যবিষয়ক সচেতনতা বৃদ্ধির উদ্যোগ।</p></div>
-<div class="card"><h3>পরিবেশ ও যুব উন্নয়ন</h3><p>বৃক্ষরোপণ ও তরুণদের ইতিবাচক কাজে যুক্ত করা।</p></div>
-</div>
-</section>
-<section id="contact">
-<h2>যোগাযোগ</h2>
-<p>সংস্থার যোগাযোগের তথ্য শিগগিরই এখানে যুক্ত করা হবে।</p>
-</section>
+  <section class="hero" id="home">
+    <h1 data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থায় আপনাকে স্বাগতম"
+        data-en="Welcome to Al Amin Islamic Social Welfare Organization">
+      আল আমিন ইসলামী সমাজ কল্যাণ সংস্থায় আপনাকে স্বাগতম
+    </h1>
+    <p data-bn="মানবকল্যাণ, শিক্ষা, সচেতনতা ও সামাজিক উন্নয়নে সম্মিলিতভাবে কাজ করার একটি উদ্যোগ।"
+       data-en="An initiative to work together for humanitarian welfare, education, awareness and social development.">
+      মানবকল্যাণ, শিক্ষা, সচেতনতা ও সামাজিক উন্নয়নে সম্মিলিতভাবে কাজ করার একটি উদ্যোগ।
+    </p>
+    <a href="#contact"><button data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</button></a>
+  </section>
+
+  <section class="section" id="about">
+    <h2 data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</h2>
+    <p data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সম্মিলিত সামাজিক উদ্যোগ। মানবিক সহায়তা, শিক্ষা, স্বাস্থ্য সচেতনতা এবং সমাজের ইতিবাচক পরিবর্তনে কাজ করাই আমাদের লক্ষ্য।"
+       data-en="Al Amin Islamic Social Welfare Organization is a collective social initiative. Our aim is to work for humanitarian support, education, health awareness and positive social change.">
+      আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সম্মিলিত সামাজিক উদ্যোগ। মানবিক সহায়তা, শিক্ষা, স্বাস্থ্য সচেতনতা এবং সমাজের ইতিবাচক পরিবর্তনে কাজ করাই আমাদের লক্ষ্য।
+    </p>
+  </section>
+
+  <section class="section" id="activities">
+    <h2 data-bn="আমাদের কার্যক্রম" data-en="Our Activities">আমাদের কার্যক্রম</h2>
+    <div class="cards">
+      <div class="card">
+        <h3 data-bn="মানবিক সহায়তা" data-en="Humanitarian Support">মানবিক সহায়তা</h3>
+        <p data-bn="অসহায় ও প্রয়োজনগ্রস্ত মানুষের পাশে দাঁড়ানোর উদ্যোগ।"
+           data-en="Initiatives to support people in need.">অসহায় ও প্রয়োজনগ্রস্ত মানুষের পাশে দাঁড়ানোর উদ্যোগ।</p>
+      </div>
+      <div class="card">
+        <h3 data-bn="শিক্ষা সহায়তা" data-en="Education Support">শিক্ষা সহায়তা</h3>
+        <p data-bn="শিক্ষার সুযোগ ও সচেতনতা বৃদ্ধিতে কাজ করা।"
+           data-en="Working to improve educational opportunities and awareness.">শিক্ষার সুযোগ ও সচেতনতা বৃদ্ধিতে কাজ করা।</p>
+      </div>
+      <div class="card">
+        <h3 data-bn="স্বাস্থ্য সচেতনতা" data-en="Health Awareness">স্বাস্থ্য সচেতনতা</h3>
+        <p data-bn="স্বাস্থ্যবিষয়ক সচেতনতা তৈরিতে উদ্যোগ গ্রহণ।"
+           data-en="Taking initiatives to promote health awareness.">স্বাস্থ্যবিষয়ক সচেতনতা তৈরিতে উদ্যোগ গ্রহণ।</p>
+      </div>
+      <div class="card">
+        <h3 data-bn="পরিবেশ ও বৃক্ষরোপণ" data-en="Environment & Tree Planting">পরিবেশ ও বৃক্ষরোপণ</h3>
+        <p data-bn="পরিবেশ রক্ষায় সচেতনতা ও বৃক্ষরোপণ কার্যক্রম।"
+           data-en="Environmental awareness and tree-planting activities.">পরিবেশ রক্ষায় সচেতনতা ও বৃক্ষরোপণ কার্যক্রম।</p>
+      </div>
+      <div class="card">
+        <h3 data-bn="যুব উন্নয়ন" data-en="Youth Development">যুব উন্নয়ন</h3>
+        <p data-bn="যুবসমাজের দক্ষতা ও সামাজিক অংশগ্রহণে উৎসাহ দেওয়া।"
+           data-en="Encouraging youth skills and social participation.">যুবসমাজের দক্ষতা ও সামাজিক অংশগ্রহণে উৎসাহ দেওয়া।</p>
+      </div>
+      <div class="card">
+        <h3 data-bn="সামাজিক সচেতনতা" data-en="Social Awareness">সামাজিক সচেতনতা</h3>
+        <p data-bn="সমাজে ইতিবাচক মূল্যবোধ ও সচেতনতা ছড়িয়ে দেওয়া।"
+           data-en="Promoting positive values and awareness in society.">সমাজে ইতিবাচক মূল্যবোধ ও সচেতনতা ছড়িয়ে দেওয়া।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <h2 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h2>
+    <p data-bn="সংস্থা সম্পর্কে জানতে বা যোগাযোগ করতে সংশ্লিষ্ট দায়িত্বশীল ব্যক্তির সঙ্গে যোগাযোগ করুন।"
+       data-en="To learn more about the organization or get in touch, please contact an authorized representative.">
+      সংস্থা সম্পর্কে জানতে বা যোগাযোগ করতে সংশ্লিষ্ট দায়িত্বশীল ব্যক্তির সঙ্গে যোগাযোগ করুন।
+    </p>
+  </section>
 </main>
+
 <footer>
-<p>© 2026 আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</p>
-<p>Al Amin Islamic Social Welfare Organization</p>
+  <p data-bn="© আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা | সর্বস্বত্ব সংরক্ষিত"
+     data-en="© Al Amin Islamic Social Welfare Organization | All rights reserved">
+    © আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা | সর্বস্বত্ব সংরক্ষিত
+  </p>
 </footer>
+
+<script>
+  let currentLanguage = "bn";
+
+  function toggleLanguage() {
+    currentLanguage = currentLanguage === "bn" ? "en" : "bn";
+
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll("[data-bn][data-en]").forEach(function(element) {
+      element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("languageButton").textContent =
+      currentLanguage === "bn" ? "English" : "বাংলা";
+  }
+</script>
+
 </body>
 </html>
