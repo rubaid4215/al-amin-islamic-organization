@@ -263,5 +263,92 @@ const supabaseClient = window.supabase.createClient(
 
 console.log("Supabase connected");
 </script>
+  <section id="admin-panel" style="display:none;padding:20px">
+  <h2>Admin Dashboard</h2>
+  <h3>Pending Member Applications</h3>
+  <div id="pending-applications">Loading...</div>
+</section>
+
+<script>
+async function loadApplications() {
+  const panel = document.getElementById("admin-panel");
+  const list = document.getElementById("pending-applications");
+
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if (!session) return;
+
+  const { data: role } = await supabaseClient
+    .from("admin_roles")
+    .select("role")
+    .eq("user_id", session.user.id)
+    .maybeSingle();
+
+  if (!role || role.role !== "main_admin") return;
+
+  panel.style.display = "block";
+
+  const { data, error } = await supabaseClient
+    .from("member_applications")
+    .select("id,full_name,father_name,phone,status")
+    .eq("status", "pending");
+
+  if (error) {
+    list.textContent = error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  (data || []).forEach(app => {
+    const item = document.createElement("div");
+    item.style.padding = "12px";
+    item.style.borderBottom = "1px solid #ccc";
+
+    const name = document.createElement("p");
+    name.textContent = app.full_name + " - " + app.phone;
+
+    const approve = document.createElement("button");
+    approve.textContent = "Approve";
+    approve.onclick = () => reviewApplication(app.id, "approve");
+
+    const reject = document.createElement("button");
+    reject.textContent = "Reject";
+    reject.onclick = () => reviewApplication(app.id, "reject");
+
+    item.append(name, approve, reject);
+    list.appendChild(item);
+  });
+}
+
+async function reviewApplication(id, decision) {
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const session = sessionData.session;
+
+  if (!session) return alert("প্রথমে Admin Login করুন");
+
+  const { data, error } = await supabaseClient.functions.invoke(
+    "member-auth",
+    {
+      body: {
+        action: "review",
+        application_id: id,
+        decision
+      },
+      headers: {
+        Authorization: "Bearer " + session.access_token
+      }
+    }
+  );
+
+  if (error) return alert("সমস্যা: " + error.message);
+
+  alert(data.message || data.error);
+  loadApplications();
+}
+
+loadApplications();
+</script>
 </body>
 </html>
