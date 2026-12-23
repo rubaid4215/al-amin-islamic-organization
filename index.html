@@ -216,7 +216,16 @@ loginForm.addEventListener("submit", async function(e) {
     { body: { action: "login", phone, password } }
   );
 
-  alert(error ? "লগইন হয়নি: " + error.message : "লগইন অনুরোধ সম্পন্ন");
+ if (error) {
+  alert("লগইন হয়নি: " + error.message);
+} else if (data.session) {
+  const result = await supabaseClient.auth.setSession({
+    access_token: data.session.access_token,
+    refresh_token: data.session.refresh_token
+  });
+
+  alert(result.error ? "Session সংরক্ষণ হয়নি" : "লগইন সফল");
+} 
 });
 
 registerForm.addEventListener("submit", async function(e) {
