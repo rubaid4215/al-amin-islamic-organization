@@ -201,6 +201,45 @@
     <input type="password" placeholder="পাসওয়ার্ড" required>
     <button type="submit">নিবন্ধনের আবেদন</button>
   </form>
+  <script>
+const loginForm = document.getElementById("login-form");
+const registerForm = document.getElementById("register-form");
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const phone = this.querySelectorAll("input")[0].value;
+  const password = this.querySelectorAll("input")[1].value;
+
+  const { data, error } = await supabaseClient.functions.invoke(
+    "member-auth",
+    { body: { action: "login", phone, password } }
+  );
+
+  alert(error ? "লগইন হয়নি: " + error.message : "লগইন অনুরোধ সম্পন্ন");
+});
+
+registerForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const fields = this.querySelectorAll("input");
+
+  const { data, error } = await supabaseClient.functions.invoke(
+    "member-auth",
+    {
+      body: {
+        action: "register",
+        full_name: fields[0].value,
+        father_name: fields[1].value,
+        phone: fields[2].value,
+        password: fields[3].value
+      }
+    }
+  );
+
+  alert(error ? "আবেদন হয়নি: " + error.message : "আবেদন জমা হয়েছে");
+});
+</script>
 </section>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
