@@ -1,354 +1,49 @@
-
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c2d">
-  <title>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, "Noto Sans Bengali", sans-serif;
-      background: #f8f6ef;
-      color: #24352d;
-      line-height: 1.7;
-    }
-    header {
-      background: #123c2d;
-      color: white;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand { font-size: 18px; font-weight: bold; }
-    nav { display: flex; gap: 15px; flex-wrap: wrap; }
-    nav a { color: white; text-decoration: none; font-size: 14px; }
-    button {
-      border: 1px solid #d9b65d;
-      background: #d9b65d;
-      color: #123c2d;
-      padding: 9px 15px;
-      border-radius: 7px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: linear-gradient(135deg, #123c2d, #205c43);
-      color: white;
-    }
-    .hero h1 { font-size: 30px; margin-bottom: 15px; }
-    .hero p { max-width: 650px; margin: auto auto 22px; }
-    .section { padding: 48px 6%; text-align: center; }
-    .section h2 { color: #174b36; margin-bottom: 18px; }
-    .section p { max-width: 750px; margin: auto; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-      margin-top: 25px;
-    }
-    .card {
-      background: white;
-      border: 1px solid #e9e3d3;
-      border-radius: 12px;
-      padding: 25px 18px;
-      box-shadow: 0 3px 12px #0000000a;
-    }
-    .card h3 { color: #174b36; margin-bottom: 8px; }
-    .contact { background: #eeeadd; }
-    footer {
-      background: #123c2d;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 13px;
-    }
-    a:focus, button:focus { outline: 3px solid #d9b65d; outline-offset: 3px; }
-    @media (max-width: 600px) {
-      header { justify-content: center; text-align: center; }
-      nav { justify-content: center; }
-      .hero h1 { font-size: 24px; }
-      .section { padding: 38px 5%; }
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <div class="brand" data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা"
-       data-en="Al Amin Islamic Social Welfare Organization">
-    আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা
-  </div>
-  <nav>
-    <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
-    <a href="#about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a>
-    <a href="#activities" data-bn="কার্যক্রম" data-en="Activities">কার্যক্রম</a>
-    <a href="#contact" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a>
-  </nav>
-  <button id="languageButton" type="button" onclick="toggleLanguage()">English</button>
-</header>
-
-<main>
-  <section class="hero" id="home">
-    <h1 data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থায় আপনাকে স্বাগতম"
-        data-en="Welcome to Al Amin Islamic Social Welfare Organization">
-      আল আমিন ইসলামী সমাজ কল্যাণ সংস্থায় আপনাকে স্বাগতম
-    </h1>
-    <p data-bn="মানবকল্যাণ, শিক্ষা, সচেতনতা ও সামাজিক উন্নয়নে সম্মিলিতভাবে কাজ করার একটি উদ্যোগ।"
-       data-en="An initiative to work together for humanitarian welfare, education, awareness and social development.">
-      মানবকল্যাণ, শিক্ষা, সচেতনতা ও সামাজিক উন্নয়নে সম্মিলিতভাবে কাজ করার একটি উদ্যোগ।
-    </p>
-    <a href="#contact"><button data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</button></a>
-  </section>
-
-  <section class="section" id="about">
-    <h2 data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</h2>
-    <p data-bn="আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সম্মিলিত সামাজিক উদ্যোগ। মানবিক সহায়তা, শিক্ষা, স্বাস্থ্য সচেতনতা এবং সমাজের ইতিবাচক পরিবর্তনে কাজ করাই আমাদের লক্ষ্য।"
-       data-en="Al Amin Islamic Social Welfare Organization is a collective social initiative. Our aim is to work for humanitarian support, education, health awareness and positive social change.">
-      আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সম্মিলিত সামাজিক উদ্যোগ। মানবিক সহায়তা, শিক্ষা, স্বাস্থ্য সচেতনতা এবং সমাজের ইতিবাচক পরিবর্তনে কাজ করাই আমাদের লক্ষ্য।
-    </p>
-  </section>
-
-  <section class="section" id="activities">
-    <h2 data-bn="আমাদের কার্যক্রম" data-en="Our Activities">আমাদের কার্যক্রম</h2>
-    <div class="cards">
-      <div class="card">
-        <h3 data-bn="মানবিক সহায়তা" data-en="Humanitarian Support">মানবিক সহায়তা</h3>
-        <p data-bn="অসহায় ও প্রয়োজনগ্রস্ত মানুষের পাশে দাঁড়ানোর উদ্যোগ।"
-           data-en="Initiatives to support people in need.">অসহায় ও প্রয়োজনগ্রস্ত মানুষের পাশে দাঁড়ানোর উদ্যোগ।</p>
-      </div>
-      <div class="card">
-        <h3 data-bn="শিক্ষা সহায়তা" data-en="Education Support">শিক্ষা সহায়তা</h3>
-        <p data-bn="শিক্ষার সুযোগ ও সচেতনতা বৃদ্ধিতে কাজ করা।"
-           data-en="Working to improve educational opportunities and awareness.">শিক্ষার সুযোগ ও সচেতনতা বৃদ্ধিতে কাজ করা।</p>
-      </div>
-      <div class="card">
-        <h3 data-bn="স্বাস্থ্য সচেতনতা" data-en="Health Awareness">স্বাস্থ্য সচেতনতা</h3>
-        <p data-bn="স্বাস্থ্যবিষয়ক সচেতনতা তৈরিতে উদ্যোগ গ্রহণ।"
-           data-en="Taking initiatives to promote health awareness.">স্বাস্থ্যবিষয়ক সচেতনতা তৈরিতে উদ্যোগ গ্রহণ।</p>
-      </div>
-      <div class="card">
-        <h3 data-bn="পরিবেশ ও বৃক্ষরোপণ" data-en="Environment & Tree Planting">পরিবেশ ও বৃক্ষরোপণ</h3>
-        <p data-bn="পরিবেশ রক্ষায় সচেতনতা ও বৃক্ষরোপণ কার্যক্রম।"
-           data-en="Environmental awareness and tree-planting activities.">পরিবেশ রক্ষায় সচেতনতা ও বৃক্ষরোপণ কার্যক্রম।</p>
-      </div>
-      <div class="card">
-        <h3 data-bn="যুব উন্নয়ন" data-en="Youth Development">যুব উন্নয়ন</h3>
-        <p data-bn="যুবসমাজের দক্ষতা ও সামাজিক অংশগ্রহণে উৎসাহ দেওয়া।"
-           data-en="Encouraging youth skills and social participation.">যুবসমাজের দক্ষতা ও সামাজিক অংশগ্রহণে উৎসাহ দেওয়া।</p>
-      </div>
-      <div class="card">
-        <h3 data-bn="সামাজিক সচেতনতা" data-en="Social Awareness">সামাজিক সচেতনতা</h3>
-        <p data-bn="সমাজে ইতিবাচক মূল্যবোধ ও সচেতনতা ছড়িয়ে দেওয়া।"
-           data-en="Promoting positive values and awareness in society.">সমাজে ইতিবাচক মূল্যবোধ ও সচেতনতা ছড়িয়ে দেওয়া।</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact" id="contact">
-    <h2 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h2>
-    <p data-bn="সংস্থা সম্পর্কে জানতে বা যোগাযোগ করতে সংশ্লিষ্ট দায়িত্বশীল ব্যক্তির সঙ্গে যোগাযোগ করুন।"
-       data-en="To learn more about the organization or get in touch, please contact an authorized representative.">
-      সংস্থা সম্পর্কে জানতে বা যোগাযোগ করতে সংশ্লিষ্ট দায়িত্বশীল ব্যক্তির সঙ্গে যোগাযোগ করুন।
-    </p>
-  </section>
-</main>
-
-<footer>
-  <p data-bn="© আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা | সর্বস্বত্ব সংরক্ষিত"
-     data-en="© Al Amin Islamic Social Welfare Organization | All rights reserved">
-    © আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা | সর্বস্বত্ব সংরক্ষিত
-  </p>
-</footer>
-
-<script>
-  let currentLanguage = "bn";
-
-  function toggleLanguage() {
-    currentLanguage = currentLanguage === "bn" ? "en" : "bn";
-
-    document.documentElement.lang = currentLanguage;
-
-    document.querySelectorAll("[data-bn][data-en]").forEach(function(element) {
-      element.textContent = element.getAttribute("data-" + currentLanguage);
-    });
-
-    document.getElementById("languageButton").textContent =
-      currentLanguage === "bn" ? "English" : "বাংলা";
-  }
-</script>
-<section id="member-area">
-  <h2>সদস্য অ্যাকাউন্ট</h2>
-
-  <h3>লগইন</h3>
-  <form id="login-form">
-    <input type="tel" placeholder="মোবাইল নম্বর" required>
-    <input type="password" placeholder="পাসওয়ার্ড" required>
-    <button type="submit">লগইন</button>
-  </form>
-
-  <h3>সদস্য নিবন্ধন</h3>
-  <form id="register-form">
-    <input type="text" placeholder="পূর্ণ নাম" required>
-    <input type="text" placeholder="পিতার নাম" required>
-    <input type="tel" placeholder="মোবাইল নম্বর" required>
-    <input type="password" placeholder="পাসওয়ার্ড" required>
-    <button type="submit">নিবন্ধনের আবেদন</button>
-  </form>
-  <script>
-const loginForm = document.getElementById("login-form");
-const registerForm = document.getElementById("register-form");
-
-loginForm.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const phone = this.querySelectorAll("input")[0].value;
-  const password = this.querySelectorAll("input")[1].value;
-
-  const { data, error } = await supabaseClient.functions.invoke(
-    "member-auth",
-    { body: { action: "login", phone, password } }
-  );
-
- if (error) {
-  alert("লগইন হয়নি: " + error.message);
-} else if (data.session) {
-  const result = await supabaseClient.auth.setSession({
-    access_token: data.session.access_token,
-    refresh_token: data.session.refresh_token
-  });
-
-  alert(result.error ? "Session সংরক্ষণ হয়নি" : "লগইন সফল");
-} 
-});
-
-registerForm.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const fields = this.querySelectorAll("input");
-
-  const { data, error } = await supabaseClient.functions.invoke(
-    "member-auth",
-    {
-      body: {
-        action: "register",
-        full_name: fields[0].value,
-        father_name: fields[1].value,
-        phone: fields[2].value,
-        password: fields[3].value
-      }
-    }
-  );
-
-  alert(error ? "আবেদন হয়নি: " + error.message : "আবেদন জমা হয়েছে");
-});
-</script>
-</section>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://ltdhubodnnnqlaeigijx.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_vCNCbrXaWoym3I1rj43Fmw_6TzVAxQJ";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("Supabase connected");
-</script>
-  <section id="admin-panel" style="display:none;padding:20px">
-  <h2>Admin Dashboard</h2>
-  <h3>Pending Member Applications</h3>
-  <div id="pending-applications">Loading...</div>
-</section>
-
-<script>
-async function loadApplications() {
-  const panel = document.getElementById("admin-panel");
-  const list = document.getElementById("pending-applications");
-
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if (!session) return;
-
-  const { data: role } = await supabaseClient
-    .from("admin_roles")
-    .select("role")
-    .eq("user_id", session.user.id)
-    .maybeSingle();
-
-  if (!role || role.role !== "main_admin") return;
-
-  panel.style.display = "block";
-
-  const { data, error } = await supabaseClient
-    .from("member_applications")
-    .select("id,full_name,father_name,phone,status")
-    .eq("status", "pending");
-
-  if (error) {
-    list.textContent = error.message;
-    return;
-  }
-
-  list.innerHTML = "";
-
-  (data || []).forEach(app => {
-    const item = document.createElement("div");
-    item.style.padding = "12px";
-    item.style.borderBottom = "1px solid #ccc";
-
-    const name = document.createElement("p");
-    name.textContent = app.full_name + " - " + app.phone;
-
-    const approve = document.createElement("button");
-    approve.textContent = "Approve";
-    approve.onclick = () => reviewApplication(app.id, "approve");
-
-    const reject = document.createElement("button");
-    reject.textContent = "Reject";
-    reject.onclick = () => reviewApplication(app.id, "reject");
-
-    item.append(name, approve, reject);
-    list.appendChild(item);
-  });
-}
-
-async function reviewApplication(id, decision) {
-  const { data: sessionData } = await supabaseClient.auth.getSession();
-  const session = sessionData.session;
-
-  if (!session) return alert("প্রথমে Admin Login করুন");
-
-  const { data, error } = await supabaseClient.functions.invoke(
-    "member-auth",
-    {
-      body: {
-        action: "review",
-        application_id: id,
-        decision
-      },
-      headers: {
-        Authorization: "Bearer " + session.access_token
-      }
-    }
-  );
-
-  if (error) return alert("সমস্যা: " + error.message);
-
-  alert(data.message || data.error);
-  loadApplications();
-}
-
-loadApplications();
-</script>
-</body>
-</html>
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c2d"><title>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</title>
+<style>
+:root{--g:#123c2d;--g2:#1e5b41;--gold:#d9b65d;--bg:#f6f7f3;--line:#dce5dd;--muted:#66756b}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#20352a;line-height:1.6}header{background:var(--g);color:#fff;padding:14px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-weight:800}.brand small{display:block;font-size:10px;letter-spacing:.6px;color:#dce9df}nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:14px}.wrap{max-width:1100px;margin:auto;padding:0 18px}.hero{background:linear-gradient(125deg,var(--g),var(--g2));color:white;text-align:center;padding:70px 18px}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.3;margin:0 0 12px}.hero p{max-width:680px;margin:0 auto 22px;color:#e4eee6}.btn,button{border:0;border-radius:8px;background:var(--gold);color:#193b2b;font-weight:700;padding:10px 15px;cursor:pointer}.btn.secondary,button.secondary{background:#e8efe9;color:var(--g);border:1px solid var(--line)}.btn.red,button.red{background:#f7e4e1;color:#8a2d23}.section{padding:42px 0}.section h2{color:var(--g);margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 3px 12px #123c2d0a}.muted,.hint{color:var(--muted);font-size:13px}.authgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.field{margin:10px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #cdd9cf;border-radius:8px;background:white;font:inherit}.field textarea{min-height:75px}.hidden{display:none!important}.status{padding:4px 8px;border-radius:20px;background:#edf3ed;font-size:12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button.active{background:var(--g);color:white}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#eff4ef;color:var(--g)}.msg{margin:10px 0;padding:10px;border-radius:8px;background:#f3f5ef}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.stat{padding:14px;background:#f0f5f0;border-radius:10px}.stat strong{display:block;font-size:23px;color:var(--g)}footer{background:var(--g);color:white;text-align:center;padding:22px;margin-top:25px}@media(max-width:650px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:48px 15px}}
+</style></head><body>
+<header><div class="brand">আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা<small>AL AMIN ISLAMIC SOCIAL WELFARE ORGANIZATION</small></div><nav><a href="#home">হোম</a><a href="#about">পরিচিতি</a><a href="#activities">কার্যক্রম</a><a href="#account">সদস্য লগইন</a></nav></header>
+<main id="publicSite"><section class="hero" id="home"><div class="wrap"><h1>মানবতা, সততা ও জনকল্যাণে একসাথে</h1><p>সমাজের মানুষের কল্যাণে স্বচ্ছতা, সহযোগিতা ও দায়িত্বশীলতার সঙ্গে কাজ করার একটি সম্মিলিত উদ্যোগ।</p><a class="btn" href="#account">সদস্য অ্যাকাউন্ট</a></div></section>
+<section class="section wrap" id="about"><h2>আমাদের সম্পর্কে</h2><p>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা একটি সামাজিক কল্যাণমূলক উদ্যোগ। সদস্যদের অংশগ্রহণ ও স্বচ্ছ হিসাবের মাধ্যমে সংগঠনের কার্যক্রম পরিচালিত হয়।</p></section>
+<section class="section wrap" id="activities"><h2>আমাদের কার্যক্রম</h2><div class="cards"><div class="card"><h3>মানবিক সহায়তা</h3><p class="muted">প্রয়োজনগ্রস্ত মানুষের পাশে দাঁড়ানো।</p></div><div class="card"><h3>শিক্ষা সহায়তা</h3><p class="muted">শিক্ষা ও সচেতনতা বৃদ্ধিতে উদ্যোগ।</p></div><div class="card"><h3>স্বাস্থ্য সচেতনতা</h3><p class="muted">স্বাস্থ্যবিষয়ক সচেতনতা তৈরি।</p></div><div class="card"><h3>পরিবেশ ও সমাজ</h3><p class="muted">পরিবেশ রক্ষা ও ইতিবাচক সামাজিক কাজ।</p></div></div></section>
+<section class="section wrap" id="account"><h2>সদস্য অ্যাকাউন্ট</h2><div class="authgrid"><div class="panel"><h3>লগইন</h3><form id="loginForm"><div class="field"><label>মোবাইল নম্বর অথবা Admin Email</label><input id="loginPhone" required autocomplete="username"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div><button type="submit">লগইন</button></form><div id="loginMsg" class="msg" aria-live="polite"></div></div>
+<div class="panel"><h3>সদস্য নিবন্ধন</h3><form id="registerForm"><div class="field"><label>পূর্ণ নাম</label><input name="full_name" required maxlength="120"></div><div class="field"><label>পিতার নাম</label><input name="father_name" required maxlength="120"></div><div class="field"><label>মোবাইল নম্বর</label><input name="phone" inputmode="numeric" required minlength="10"></div><div class="field"><label>Password (কমপক্ষে ৮ অক্ষর)</label><input name="password" type="password" required minlength="8" maxlength="72"></div><button type="submit">আবেদনের জন্য জমা দিন</button></form><div id="registerMsg" class="msg" aria-live="polite">আবেদন Admin অনুমোদনের পর সদস্য অ্যাকাউন্ট সক্রিয় হবে।</div></div></div></section></main>
+<section id="dashboard" class="section wrap hidden"><div class="toolbar"><h2 id="dashTitle" style="margin-right:auto">Dashboard</h2><button class="secondary" id="refreshBtn">Refresh</button><button class="red" id="logoutBtn">Logout</button></div><div id="dashMessage" class="msg" aria-live="polite"></div><div id="memberDash" class="hidden"><div class="panel"><h3>আমার তথ্য</h3><div id="myProfile"></div></div><div class="panel" style="margin-top:14px"><h3>প্রোফাইল ছবি জমা দিন</h3><form id="photoForm"><div class="field"><label>ছবি (JPG, PNG বা WEBP; সর্বোচ্চ ৫ MB)</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></div><button type="submit">ছবি জমা দিন</button></form><p class="hint">ছবি Admin অনুমোদনের পর সদস্য তালিকায় দেখা যাবে।</p></div><div class="panel" style="margin-top:14px"><h3>পেমেন্ট জমা দিন</h3><form id="paymentForm"><div class="field"><label>পরিমাণ (৳)</label><input name="amount" type="number" min="1" step="0.01" required></div><div class="field"><label>কোন মাসের জন্য</label><input name="month" type="month" required></div><div class="field"><label>পেমেন্ট পদ্ধতি</label><select name="method"><option value="bank">Bank</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="other">Other</option></select></div><div class="field"><label>পেমেন্ট স্লিপ / প্রমাণ (JPG, PNG বা PDF; সর্বোচ্চ ৫ MB)</label><input name="proof" type="file" accept="image/jpeg,image/png,application/pdf" required></div><div class="field"><label>Reference (ঐচ্ছিক)</label><input name="reference" maxlength="200"></div><button type="submit">পেমেন্ট জমা দিন</button></form></div><div class="panel" style="margin-top:14px"><h3>আমার পেমেন্ট রেকর্ড</h3><div id="myPayments" class="tablewrap"></div><h3>অনুমোদিত পেমেন্টের রসিদ</h3><div id="myReceipts" class="tablewrap"></div></div><div class="panel" style="margin-top:14px"><h3>সদস্য তালিকা</h3><p class="hint">এখানে শুধু নাম, সদস্য ID, ছবি অনুমোদিত হলে ছবি এবং Active/Inactive অবস্থা দেখা যাবে।</p><div id="directory" class="tablewrap"></div></div></div>
+<div id="passwordChangePanel" class="panel hidden"><h3>নতুন Password সেট করুন</h3><p class="hint">Admin-এর দেওয়া Temporary Password-এর বদলে নিজের নতুন Password দিন (কমপক্ষে ১০ অক্ষর)।</p><form id="forcePasswordForm"><div class="field"><label>নতুন Password</label><input name="new_password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required></div><div class="field"><label>নতুন Password আবার লিখুন</label><input name="confirm_password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required></div><button>নতুন Password সংরক্ষণ</button></form><div id="forcePasswordMsg" class="msg"></div></div><div id="adminDash" class="hidden"><div class="stats" id="adminStats"></div><div class="tabs"><button class="active" data-tab="apps">আবেদন</button><button data-tab="payments">পেমেন্ট</button><button data-tab="members">সদস্য</button><button data-tab="finance">আয়-ব্যয়</button><button data-tab="settings">সেটিংস</button><button data-tab="admins">Main Admin</button><button data-tab="passwords">Password Reset</button></div><div id="adminPane" class="panel"></div></div></section>
+<footer>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা<br><span class="muted" style="color:#d7e4da">© <span id="year"></span> সর্বস্বত্ব সংরক্ষিত</span></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL='https://ltdhubodnnnqlaeigijx.supabase.co';
+const SUPABASE_KEY='sb_publishable_vCNCbrXaWoym3I1rj43Fmw_6TzVAxQJ';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentProfile=null,currentRole='member',adminData=null,memberData=null,activeAdminTab='apps';
+const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=(id,msg)=>$(id).textContent=msg;
+async function call(action,body={}){const {data,error}=await sb.functions.invoke('member-auth',{body:{action,...body}});if(error)throw new Error(data?.error||error.message);if(data?.error)throw new Error(data.error);return data;}
+$('year').textContent=new Date().getFullYear();
+$('registerForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);say('registerMsg','আবেদন পাঠানো হচ্ছে...');try{const r=await call('register',{full_name:f.get('full_name'),father_name:f.get('father_name'),phone:f.get('phone'),password:f.get('password')});say('registerMsg',r.message);e.target.reset();}catch(err){say('registerMsg',err.message);}});
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();say('loginMsg','লগইন হচ্ছে...');try{const r=await call('login',{phone:$('loginPhone').value,password:$('loginPassword').value});const {error}=await sb.auth.setSession({access_token:r.session.access_token,refresh_token:r.session.refresh_token});if(error)throw error;currentProfile=r.profile;currentRole=r.profile.role||'member';$('publicSite').classList.add('hidden');$('dashboard').classList.remove('hidden');$('memberDash').classList.add('hidden');$('adminDash').classList.add('hidden');$('passwordChangePanel').classList.add('hidden');if(r.must_change_password){$('dashTitle').textContent='Password পরিবর্তন';$('passwordChangePanel').classList.remove('hidden');return;}$('dashTitle').textContent=currentRole==='member'?'সদস্য Dashboard':'Admin Dashboard';if(currentRole==='member'){$('memberDash').classList.remove('hidden');await loadMember();}else{$('adminDash').classList.remove('hidden');await loadAdmin();}}catch(err){say('loginMsg',err.message||'লগইন করা যায়নি');}});
+$('logoutBtn').onclick=async()=>{await sb.auth.signOut();currentProfile=null;$('dashboard').classList.add('hidden');$('passwordChangePanel').classList.add('hidden');$('publicSite').classList.remove('hidden');$('loginPassword').value='';say('loginMsg','লগআউট হয়েছে।');};
+$('forcePasswordForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),pw=String(f.get('new_password')),confirmPw=String(f.get('confirm_password'));if(pw!==confirmPw)return say('forcePasswordMsg','দুটি Password মিলছে না।');try{const r=await call('change_password',{new_password:pw});say('forcePasswordMsg',r.message);await sb.auth.signOut();currentProfile=null;$('dashboard').classList.add('hidden');$('passwordChangePanel').classList.add('hidden');$('publicSite').classList.remove('hidden');$('loginPassword').value='';$('loginPhone').value='';e.target.reset();say('loginMsg','নতুন Password দিয়ে আবার লগইন করুন।');}catch(err){say('forcePasswordMsg',err.message);}});
+$('refreshBtn').onclick=()=>currentRole==='member'?loadMember():loadAdmin();
+async function loadMember(){try{memberData=await call('member_data');const p=memberData.profile;if(!p)throw new Error('সদস্য Profile পাওয়া যায়নি।');$('myProfile').innerHTML=`নাম: <b>${esc(p.full_name)}</b><br>সদস্য ID: <b>${esc(p.member_id)}</b><br>মোবাইল: ${esc(p.phone)}<br>অবস্থা: <span class="status">${esc(p.status)}</span><br>মাসিক নির্ধারিত চাঁদা: ৳${esc(memberData.monthly_contribution?.amount??0)}`;
+$('myPayments').innerHTML=table(['মাস','পরিমাণ','পদ্ধতি','অবস্থা','তারিখ'],(memberData.payments||[]).map(x=>[x.payment_month,`৳${x.amount}`,x.payment_method,x.status,x.created_at?.slice(0,10)]));
+$('directory').innerHTML=`<table><thead><tr><th>ছবি</th><th>সদস্য ID</th><th>নাম</th><th>অবস্থা</th></tr></thead><tbody>${(memberData.directory||[]).map(x=>`<tr><td>${x.photo_signed_url?`<img src="${esc(x.photo_signed_url)}" alt="Member photo" style="width:42px;height:42px;object-fit:cover;border-radius:50%">`:'—'}</td><td>${esc(x.member_id)}</td><td>${esc(x.full_name)}</td><td>${esc(x.status)}</td></tr>`).join('')}</tbody></table>`;$('myReceipts').innerHTML=(memberData.receipts||[]).length?`<table><thead><tr><th>রসিদ নম্বর</th><th>তারিখ</th><th>পরিমাণ</th><th>রসিদ</th></tr></thead><tbody>${memberData.receipts.map((r,i)=>`<tr><td>${esc(r.receipt_no)}</td><td>${esc(r.entry_date)}</td><td>৳${esc(r.amount)}</td><td><button class="secondary" onclick="printReceipt(${i})">PDF / Print</button></td></tr>`).join('')}</tbody></table>`:'এখনো অনুমোদিত রসিদ নেই।';say('dashMessage','আপনার অ্যাকাউন্টের তথ্য আপডেট হয়েছে।');}catch(e){say('dashMessage',e.message);}}
+function printReceipt(i){const r=(memberData.receipts||[])[i];if(!r)return;const w=window.open('','_blank');if(!w){say('dashMessage','পপ-আপ অনুমতি দিন, তারপর আবার চেষ্টা করুন।');return;}w.document.write(`<!doctype html><html lang="bn"><meta charset="utf-8"><title>Payment Receipt</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#183b2a}main{max-width:620px;margin:auto;border:2px solid #1e5b41;padding:24px}h1{text-align:center}p{font-size:17px}.muted{text-align:center;color:#66756b}@media print{button{display:none}}</style><main><h1>আল আমিন ইসলামী সমাজ কল্যাণ সংস্থা</h1><p class="muted">Payment Receipt</p><hr><p>রসিদ নম্বর: <b>${esc(r.receipt_no)}</b></p><p>সদস্য: <b>${esc(memberData.profile.full_name)}</b></p><p>সদস্য ID: <b>${esc(memberData.profile.member_id)}</b></p><p>তারিখ: ${esc(r.entry_date)}</p><p>বিবরণ: ${esc(r.description)}</p><p>পরিমাণ: <b>৳${esc(r.amount)}</b></p><p class="muted">পেমেন্ট অনুমোদিত</p><button onclick="window.print()">Print / Save as PDF</button></main></html>`);w.document.close();}function table(head,rows){return `<table><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${head.length}">কোনো রেকর্ড নেই।</td></tr>`}</tbody></table>`;}
+$('photoForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),file=f.get('photo');if(!file||file.size>5*1024*1024)return say('dashMessage','ছবি ৫ MB-এর মধ্যে হতে হবে।');if(!['image/jpeg','image/png','image/webp'].includes(file.type))return say('dashMessage','শুধু JPG, PNG বা WEBP গ্রহণযোগ্য।');try{const {data:{user}}=await sb.auth.getUser();const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=`${user.id}/profile-${Date.now()}.${ext}`;const {error:upErr}=await sb.storage.from('member-photos').upload(path,file,{upsert:true,contentType:file.type});if(upErr)throw upErr;const r=await call('photo_update',{photo_path:path});say('dashMessage',r.message);e.target.reset();}catch(err){say('dashMessage','ছবি জমা হয়নি: '+err.message);}});
+$('paymentForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),file=f.get('proof');if(!file||file.size>5*1024*1024)return say('dashMessage','ফাইল ৫ MB-এর মধ্যে হতে হবে।');if(!['image/jpeg','image/png','application/pdf'].includes(file.type))return say('dashMessage','শুধু JPG, PNG বা PDF গ্রহণযোগ্য।');try{const {data:{user}}=await sb.auth.getUser();const path=`${user.id}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;const {error:upErr}=await sb.storage.from('payment-proofs').upload(path,file,{upsert:false,contentType:file.type});if(upErr)throw upErr;const month=String(f.get('month'))+'-01';const r=await call('submit_payment',{amount:Number(f.get('amount')),payment_month:month,payment_method:f.get('method'),proof_file_path:path,reference_note:f.get('reference')});say('dashMessage',r.message);e.target.reset();await loadMember();}catch(err){say('dashMessage',err.message||'পেমেন্ট জমা হয়নি।');}});
+async function loadAdmin(){try{adminData=await call('admin_data');const income=(adminData.finance||[]).filter(x=>x.entry_type==='income').reduce((s,x)=>s+Number(x.amount),0),expense=(adminData.finance||[]).filter(x=>x.entry_type==='expense').reduce((s,x)=>s+Number(x.amount),0);$('adminStats').innerHTML=`<div class="stat">Pending আবেদন<strong>${adminData.applications.length}</strong></div><div class="stat">সদস্য<strong>${adminData.members.length}</strong></div><div class="stat">Pending পেমেন্ট<strong>${adminData.payments.filter(x=>x.status==='pending').length}</strong></div><div class="stat">মোট আয়<strong>৳${income.toFixed(0)}</strong></div><div class="stat">মোট ব্যয়<strong>৳${expense.toFixed(0)}</strong></div>`;renderAdminPane();say('dashMessage','Admin তথ্য আপডেট হয়েছে।');}catch(e){say('dashMessage',e.message);}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeAdminTab=b.dataset.tab;renderAdminPane();});
+function renderAdminPane(){if(!adminData)return;const pane=$('adminPane');if(activeAdminTab==='apps'){pane.innerHTML=`<h3>Pending Member Applications</h3>${adminData.applications.length?adminData.applications.map(a=>`<div class="msg"><b>${esc(a.full_name)}</b> · ${esc(a.phone)}<br>পিতার নাম: ${esc(a.father_name)}<div class="toolbar"><button onclick="reviewApp('${a.id}','approve')">Approve</button><button class="red" onclick="reviewApp('${a.id}','reject')">Reject</button></div></div>`).join(''):'কোনো pending আবেদন নেই।'}`;}
+else if(activeAdminTab==='payments'){const ps=adminData.payments.filter(p=>p.status==='pending');pane.innerHTML=`<h3>Pending Payments</h3>${ps.length?ps.map(p=>`<div class="msg">Member ID: ${esc(adminData.members.find(m=>m.id===p.member_id)?.member_id||p.member_id)} · ৳${esc(p.amount)} · ${esc(p.payment_month)} · ${esc(p.payment_method)}<div class="toolbar"><button onclick="reviewPay('${p.id}','approve')">Approve</button><button class="red" onclick="reviewPay('${p.id}','reject')">Reject</button><button class="secondary" onclick="openProof('${esc(p.proof_file_path)}')">Proof দেখুন</button></div></div>`).join(''):'কোনো pending payment নেই।'}`;}
+else if(activeAdminTab==='members'){pane.innerHTML=`<h3>সদস্য তালিকা</h3><div class="tablewrap"><table><thead><tr><th>Member ID</th><th>নাম</th><th>মোবাইল</th><th>Status</th><th>Action</th></tr></thead><tbody>${adminData.members.map(m=>`<tr><td>${esc(m.member_id)}</td><td>${esc(m.full_name)}</td><td>${esc(m.phone)}</td><td>${esc(m.status)}</td><td><button class="secondary" onclick="changeStatus('${esc(m.id)}','${m.status==='active'?'inactive':'active'}')">${m.status==='active'?'Inactive করুন':'Active করুন'}</button></td></tr>`).join('')}</tbody></table></div><h3>ছবি অনুমোদন</h3>${adminData.members.filter(m=>m.photo_url&&m.photo_status==='pending').map(m=>`<div class="msg">${esc(m.full_name)} · ${esc(m.member_id)}<div class="toolbar"><button onclick="reviewPhoto('${esc(m.id)}','approved')">ছবি অনুমোদন</button><button class="red" onclick="reviewPhoto('${esc(m.id)}','rejected')">বাতিল</button></div></div>`).join('')||'কোনো pending ছবি নেই।'}`;}
+else if(activeAdminTab==='finance'){pane.innerHTML=`<h3>সদস্যের Cash Payment Admin-এর মাধ্যমে এন্ট্রি</h3><form id="cashPaymentForm"><div class="field"><label>সদস্য</label><select name="member_id" required>${adminData.members.filter(m=>m.status==='active').map(m=>`<option value="${esc(m.id)}">${esc(m.member_id)} — ${esc(m.full_name)}</option>`).join('')}</select></div><div class="field"><label>কোন মাসের পেমেন্ট</label><input name="month" type="month" required></div><div class="field"><label>পরিমাণ (৳)</label><input name="amount" type="number" min="1" step="0.01" required></div><div class="field"><label>নোট</label><input name="description" required></div><button>Cash Payment সংরক্ষণ</button></form><hr><h3>অন্যান্য আয়-ব্যয় এন্ট্রি</h3><form id="financeForm"><div class="field"><label>ধরন</label><select name="type"><option value="income">আয়</option><option value="expense">ব্যয়</option></select></div><div class="field"><label>খাত</label><input name="category" required></div><div class="field"><label>বিবরণ</label><input name="description" required></div><div class="field"><label>পরিমাণ</label><input name="amount" type="number" min="1" step="0.01" required></div><div class="field"><label>তারিখ</label><input name="date" type="date" required></div><button>সংরক্ষণ</button></form><h3>হিসাবের তালিকা</h3>${table(['তারিখ','ধরন','খাত','বিবরণ','পরিমাণ','রসিদ'],adminData.finance.map(x=>[x.entry_date,x.entry_type,x.category,x.description,`৳${x.amount}`,x.receipt_no||'—']))}`;$('cashPaymentForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await call('admin_cash_payment',{member_id:f.get('member_id'),payment_month:f.get('month'),amount:Number(f.get('amount')),category:'Member contribution',description:f.get('description')});say('dashMessage',r.message);await loadAdmin();}catch(err){say('dashMessage',err.message);}};$('financeForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await call('finance_entry',{entry_type:f.get('type'),category:f.get('category'),description:f.get('description'),amount:Number(f.get('amount')),entry_date:f.get('date')});say('dashMessage',r.message);await loadAdmin();}catch(err){say('dashMessage',err.message);}};}
+else if(activeAdminTab==='admins'){const admins=adminData.main_admins||[];pane.innerHTML=`<h3>Main Admin Management</h3><p class="hint">সর্বোচ্চ ৩ জন Main Admin। প্রত্যেকের সমান পূর্ণ ক্ষমতা থাকবে। এখন ${admins.length}/3 জন যুক্ত আছেন।</p><div class="msg">${admins.map((a,i)=>`<div><b>Main Admin ${i+1}</b> · <code>${esc(a.user_id)}</code></div>`).join('')}</div>${admins.length<3?`<form id="addAdminForm"><div class="field"><label>নতুন Admin-এর Supabase Auth User ID (UUID)</label><input name="user_id" required placeholder="Auth → Users থেকে UUID"></div><button>নতুন Main Admin যোগ করুন</button></form><p class="hint">আগে Auth → Users থেকে ওই ব্যক্তির account তৈরি করতে হবে। তারপর তার User ID এখানে দিতে হবে।</p>`:'তিনজন Main Admin পূর্ণ হয়েছে।'}`;const af=$('addAdminForm');if(af)af.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(!confirm('এই Auth account-কে পূর্ণ ক্ষমতাসম্পন্ন Main Admin করবেন?'))return;try{const r=await call('add_main_admin',{user_id:f.get('user_id').trim()});say('dashMessage',r.message);await loadAdmin();activeAdminTab='admins';renderAdminPane();}catch(err){say('dashMessage',err.message);}};}
+else if(activeAdminTab==='passwords'){pane.innerHTML=`<h3>সদস্যের Password Reset</h3><p class="hint">শুধু সদস্যদের জন্য। Admin-এর Password এখানে পরিবর্তন করা যাবে না। সদস্যকে Temporary Password নিরাপদভাবে জানাতে হবে; পরের লগইনে তাকে নতুন Password সেট করতে হবে।</p><form id="memberResetForm"><div class="field"><label>সদস্য নির্বাচন</label><select name="member_id" required>${adminData.members.map(m=>`<option value="${esc(m.id)}">${esc(m.member_id)} — ${esc(m.full_name)} (${esc(m.status)})</option>`).join('')}</select></div><div class="field"><label>Temporary Password (কমপক্ষে ১০ অক্ষর)</label><input name="temporary_password" type="password" minlength="10" maxlength="72" autocomplete="new-password" required></div><button class="red">Temporary Password সেট করুন</button></form>`;const rf=$('memberResetForm');if(rf)rf.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);if(!confirm('সদস্যের বর্তমান Password বদলে Temporary Password সেট করবেন?'))return;try{const r=await call('admin_reset_member_password',{member_id:f.get('member_id'),temporary_password:f.get('temporary_password')});say('dashMessage',r.message);e.target.reset();}catch(err){say('dashMessage',err.message);}};}
+else if(activeAdminTab==='settings'){pane.innerHTML=`<h3>মাসিক চাঁদা নির্ধারণ</h3><p class="hint">বর্তমান নির্ধারিত পরিমাণ: ৳${esc(adminData.monthly_contribution?.amount??0)}</p><form id="settingsForm"><div class="field"><label>মাসিক চাঁদা (৳)</label><input name="amount" type="number" min="0" step="1" value="${esc(adminData.monthly_contribution?.amount??0)}" required></div><div class="field"><label>নোট</label><input name="note" value="${esc(adminData.monthly_contribution?.note??'')}" maxlength="200"></div><button>সেটিংস সংরক্ষণ</button></form>`;const sf=$('settingsForm');if(sf)sf.onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await call('set_monthly_contribution',{amount:Number(f.get('amount')),note:f.get('note')});say('dashMessage',r.message);await loadAdmin();}catch(err){say('dashMessage',err.message);}};}}
+async function reviewApp(id,decision){if(!confirm(decision==='approve'?'সদস্য আবেদন অনুমোদন করবেন?':'আবেদন বাতিল করবেন?'))return;try{const r=await call('review',{application_id:id,decision});say('dashMessage',r.message);await loadAdmin();}catch(e){say('dashMessage',e.message);}}
+async function reviewPhoto(id,decision){if(!confirm('ছবির সিদ্ধান্ত নিশ্চিত করবেন?'))return;try{const r=await call('photo_review',{member_id:id,decision});say('dashMessage',r.message);await loadAdmin();}catch(e){say('dashMessage',e.message);}}
+async function reviewPay(id,decision){if(!confirm(decision==='approve'?'পেমেন্ট যাচাই করে অনুমোদন করবেন?':'পেমেন্ট বাতিল করবেন?'))return;try{const r=await call('review_payment',{payment_id:id,decision});say('dashMessage',r.message);await loadAdmin();}catch(e){say('dashMessage',e.message);}}
+async function changeStatus(id,status){if(!confirm(`সদস্যের অবস্থা ${status} করবেন?`))return;try{const r=await call('member_status',{member_id:id,status});say('dashMessage',r.message);await loadAdmin();}catch(e){say('dashMessage',e.message);}}
+async function openProof(path){try{const {data,error}=await sb.storage.from('payment-proofs').createSignedUrl(path,90);if(error)throw error;window.open(data.signedUrl,'_blank','noopener');}catch(e){say('dashMessage','Proof দেখা যায়নি: '+e.message);}}
+</script></body></html>
