@@ -28,3 +28,10 @@ This branch contains a coordinated, non-production release candidate.
 ## Current known limits
 - The browser frontend still renders full result arrays in one view. Backend retrieval no longer silently truncates records, but a visual pagination/search UI is a separate follow-up for very large datasets.
 - No live database migration or Edge Function deployment was performed as part of this branch preparation.
+
+## Remaining items that require dashboard/operator action
+- Enable Supabase Auth leaked-password protection in the Authentication security settings; this project currently reports it disabled.
+- Confirm/appoint the remaining two Main Admin accounts. The live database currently has one Main Admin; the code supports up to three seats but does not create accounts by itself.
+- Set up a recurring independent backup of the database export and Storage objects. The Free Plan does not provide a lifetime retention guarantee or automatic Storage backup.
+- The UI currently renders retrieved history in full; backend pagination removes silent truncation, but a searchable page-by-page UI should be added before the data volume becomes large.
+- No automated workflow run was returned for this branch yet. The workflow has been added, but its checks are not claimed as passed.
