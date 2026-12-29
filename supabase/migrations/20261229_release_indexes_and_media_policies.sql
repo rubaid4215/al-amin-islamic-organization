@@ -26,3 +26,15 @@ create policy "Main admins update organization media"
 create policy "Main admins delete organization media"
   on public.org_media for delete to authenticated
   using (private.is_current_user_main_admin());
+
+-- Restrict direct member_profiles reads to the member's own row or a Main Admin.
+-- The public-safe member_directory view remains the directory surface.
+drop policy if exists "member_profiles_directory_select" on public.member_profiles;
+drop policy if exists "members read own profile" on public.member_profiles;
+drop policy if exists "main admins read all member profiles" on public.member_profiles;
+create policy "members read own profile"
+  on public.member_profiles for select to authenticated
+  using (id = (select auth.uid()));
+create policy "main admins read all member profiles"
+  on public.member_profiles for select to authenticated
+  using (private.is_current_user_main_admin());
