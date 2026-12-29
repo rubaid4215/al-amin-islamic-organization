@@ -38,3 +38,8 @@ create policy "members read own profile"
 create policy "main admins read all member profiles"
   on public.member_profiles for select to authenticated
   using (private.is_current_user_main_admin());
+
+-- The directory view intentionally exposes only member_id, full_name,
+-- approved photo_url, and status. Run it as its postgres owner so its narrow
+-- projection remains available while direct base-table reads stay restricted.
+alter view public.member_directory set (security_invoker = false);
