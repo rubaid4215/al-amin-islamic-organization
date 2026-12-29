@@ -1,0 +1,31 @@
+name: Validate release candidate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [audit/2026-12-29-review]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check Supabase Edge Function
+        run: deno check supabase/functions/member-auth/index.ts
+      - name: Check inline browser JavaScript syntax
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error('No inline JavaScript found');
+          scripts.forEach((source, index) => fs.writeFileSync('/tmp/alamin-inline-' + index + '.js', source));
+          console.log('Extracted ' + scripts.length + ' inline script(s).');
+          NODE
+          for file in /tmp/alamin-inline-*.js; do node --check "$file"; done
