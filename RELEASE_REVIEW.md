@@ -10,8 +10,8 @@ This branch contains a coordinated, non-production release candidate.
 
 ## Important deployment notes
 - This branch is not production. Do not merge or deploy until the checks below are completed.
-- The SQL migration is intentionally not applied to the live database.
-- The Edge Function source is copied from the currently deployed function and includes the pagination changes. Deploy it only after reviewing and testing it against a staging project.
+- The SQL migrations have been applied to the live database and verified.
+- The `member-auth` Edge Function pagination update is deployed as version 14; GitHub Actions syntax checks passed.
 - Supabase Free Plan does not provide a lifetime storage/backup guarantee. Export database data and separately back up Storage objects.
 
 ## Required release checks
@@ -34,6 +34,18 @@ This branch contains a coordinated, non-production release candidate.
 - Confirm/appoint the remaining two Main Admin accounts. The live database currently has one Main Admin; the code supports up to three seats but does not create accounts by itself.
 - Set up a recurring independent backup of the database export and Storage objects. The Free Plan does not provide a lifetime retention guarantee or automatic Storage backup.
 - The UI currently renders retrieved history in full; backend pagination removes silent truncation, but a searchable page-by-page UI should be added before the data volume becomes large.
-- No automated workflow run was returned for this branch yet. The workflow has been added, but its checks are not claimed as passed.
+- GitHub Actions syntax checks passed for the release branch.
 
 - The member directory view remains limited to member ID, name, approved photo, and active/inactive status; its security-invoker setting is adjusted so it continues to work after base-table RLS is narrowed.
+
+## Production actions completed on 2026-12-29
+- Applied the indexes/media-policy migration and verified all 11 expected indexes.
+- Applied the member-directory `security_invoker=true` migration; the security advisor no longer reports a security-definer view.
+- Deployed `member-auth` Edge Function version 14 with paged data retrieval.
+- Merged the release pull request to `main`; Netlify production deploy should follow its connected-repository build.
+
+## Still requires dashboard owner action
+- Enable leaked-password protection in Supabase Auth settings (the security advisor still reports it disabled).
+- Configure and verify independent database and Storage backups. A restore test is still outstanding.
+- Add the other two Main Admin accounts later, as planned.
+- The Supabase advisor still reports RLS-enabled tables without policies on several backend-only tables. They are accessed through the service-role Edge Function; keep direct client access disabled and re-check this architecture during future changes.
