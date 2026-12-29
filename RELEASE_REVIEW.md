@@ -35,3 +35,5 @@ This branch contains a coordinated, non-production release candidate.
 - Set up a recurring independent backup of the database export and Storage objects. The Free Plan does not provide a lifetime retention guarantee or automatic Storage backup.
 - The UI currently renders retrieved history in full; backend pagination removes silent truncation, but a searchable page-by-page UI should be added before the data volume becomes large.
 - No automated workflow run was returned for this branch yet. The workflow has been added, but its checks are not claimed as passed.
+
+- The member directory view remains limited to member ID, name, approved photo, and active/inactive status; its security-invoker setting is adjusted so it continues to work after base-table RLS is narrowed.
