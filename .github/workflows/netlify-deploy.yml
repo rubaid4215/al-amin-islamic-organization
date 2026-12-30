@@ -1,0 +1,21 @@
+name: Trigger Netlify deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::NETLIFY_BUILD_HOOK repository secret is not configured."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$NETLIFY_BUILD_HOOK"
